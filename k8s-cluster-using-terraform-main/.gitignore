@@ -1,0 +1,77 @@
+# Terraform .gitignore
+# Only allow .tf and .png files to be committed
+
+# Terraform state files - NEVER commit these (contain sensitive data)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform working directory
+.terraform/
+.terraform.lock.hcl
+
+# Terraform variable files (may contain secrets)
+*.tfvars
+*.tfvars.json
+
+# Terraform plan files
+*.tfplan
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all terraform.rc files since they are likely to contain sentitive data
+.terraformrc
+terraform.rc
+
+# Override files as they are usually used to override resources locally
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
+*tfplan*
+
+# Ignore CLI configuration files
+.terraform.d/
+
+# Ignore Mac system files
+.DS_Store
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore log files
+*.log
+
+# Ignore backup files
+*.bak
+
+# Ignore temporary files
+*.tmp
+*.temp
+
+# Ignore environment files
+.env
+.env.local
+.env.*.local
+
+# Ignore any other files except .tf and .png
+*
+!*.tf
+!*.png
+!README.md
+!.gitignore
+
+# Note: The last section uses a whitelist approach
+# * ignores everything
+# !*.tf allows .tf files
+# !*.png allows .png files
+# !README.md allows README file
+# !.gitignore allows this file itself
